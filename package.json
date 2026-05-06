@@ -1,21 +1,20 @@
 {
-  "name": "scenario-api-fixture",
+  "name": "scenario-api",
   "version": "1.0.0",
-  "description": "E2E test fixture repo for chokoforge scenarios",
-  "engines": { "node": ">=22" },
   "type": "module",
+  "main": "src/server.ts",
   "scripts": {
-    "build": "tsc --noEmit",
-    "test": "vitest run",
-    "validate": "tsc --noEmit && npm test",
-    "start": "node --experimental-strip-types src/index.ts"
+    "dev": "node --loader tsx src/server.ts",
+    "test": "vitest",
+    "lint": "eslint src test"
   },
   "dependencies": {
-    "fastify": "^5.0.0"
+    "fastify": "^4.24.0",
+    "zod": "^3.22.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.6.0",
-    "vitest": "^2.0.0"
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
   }
 }
